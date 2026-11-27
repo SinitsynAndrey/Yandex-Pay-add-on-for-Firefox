@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Экспорт операций Карты Пэй",
+  "version": "0.2.0",
+  "description": "Независимое расширение для выгрузки истории Карты Пэй из веб-кабинета в локальный CSV.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "yandex-pay-export@templates.local",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["authenticationInfo", "financialAndPaymentInfo"]
+      }
+    }
+  },
+  "incognito": "not_allowed",
+  "permissions": ["webRequest", "downloads"],
+  "host_permissions": ["https://bank.yandex.ru/*"],
+  "background": {
+    "scripts": ["feed.js", "background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://bank.yandex.ru/*"],
+      "run_at": "document_start",
+      "js": ["feed.js", "content.js"],
+      "css": ["notice.css"]
+    }
+  ],
+  "action": {
+    "default_title": "Скачать историю Карты Пэй в CSV"
+  }
+}

@@ -1,0 +1,14 @@
+#pay-local-csv-notice {
+  position: fixed;
+  z-index: 2147483647;
+  right: 16px;
+  bottom: 16px;
+  width: min(360px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #24262b;
+  color: #fff;
+  font: 14px/1.45 system-ui, sans-serif;
+  box-shadow: 0 3px 14px #0004;
+}

@@ -1,0 +1,10 @@
+dist/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+
+# Local exports, browser captures and credentials
+*.csv
+*.har
+.env
+.env.*
